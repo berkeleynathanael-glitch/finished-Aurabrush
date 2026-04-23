@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Aura Brush | One-Click Self-Cleaning Premium Hair Brush</title>
+    <meta name="description" content="Stop fighting your hair brush. Experience the Aura Brush - the world's first one-click self-cleaning hair brush with air-cushion massage technology. Cleanliness meets luxury.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #F9F7F2;
+            --accent: #E8C3BA;
+            --accent-soft: #F5E6E0;
+            --text-main: #2D2D2D;
+            --text-light: #6B6B6B;
+            --white: #FFFFFF;
+            --success: #4CAF50;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(249, 247, 242, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 16px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .btn-header {
+            background: var(--text-main);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-header:hover {
+            transform: scale(1.05);
+            background: #000;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            text-align: center;
+            background: linear-gradient(180deg, #F9F7F2 0%, #FFFFFF 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 8vw, 64px);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 4vw, 20px);
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-image {
+            margin-top: 40px;
+            position: relative;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--text-main);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(232, 195, 186, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(232, 195, 186, 0.4);
+            filter: brightness(1.05);
+        }
+
+        /* --- Problem Section --- */
+        .section-problem {
+            padding: 100px 0;
+            background-color: #1A1A1A;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .section-problem h2 {
+            font-size: clamp(28px, 6vw, 48px);
+            margin-bottom: 48px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: rgba(255,255,255,0.05);
+            padding: 32px;
+            border-radius: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .problem-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .problem-card i {
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .problem-card h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .problem-card p {
+            color: #AAA;
+            font-size: 15px;
+        }
+
+        /* --- Solution Section --- */
+        .section-solution {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .solution-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .solution-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .solution-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-solution h2 {
+            font-size: clamp(28px, 6vw, 42px);
+            margin-bottom: 24px;
+        }
+
+        .solution-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .check-item i {
+            color: var(--success);
+        }
+
+        /* --- Benefits Grid --- */
+        .section-benefits {
+            padding: 80px 0;
+            background-color: var(--primary);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .benefit-card .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            background: var(--accent-soft);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--accent);
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .benefit-card p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* --- Social Proof --- */
+        .section-reviews {
+            padding: 100px 0;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .reviews-header {
+            margin-bottom: 48px;
+        }
+
+        .stars {
+            color: #FFB800;
+            margin-bottom: 8px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--primary);
+            padding: 32px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .review-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .user-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #DDD;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .verified {
+            font-size: 12px;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* --- Video Demo --- */
+        .section-video {
+            padding: 80px 0;
+            background: var(--accent-soft);
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 400px;
+            margin: 40px auto 0;
+            border-radius: 32px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+            background: #000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-direction: column;
+            gap: 16px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* --- Comparison --- */
+        .section-comparison {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .comparison-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto 0;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 24px;
+            text-align: center;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            background: var(--primary);
+            width: 40%;
+        }
+
+        .comparison-table .highlight {
+            background: var(--accent-soft);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .check-v { color: var(--success); }
+        .cross-x { color: #FF4D4D; }
+
+        /* --- Pricing --- */
+        .section-pricing {
+            padding: 100px 0;
+            background: var(--primary);
+            text-align: center;
+        }
+
+        .urgency-badge {
+            display: inline-block;
+            background: #FF4D4D;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 32px;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--text-main);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        .price-sale {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 8px 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        /* --- Trust Section --- */
+        .section-trust {
+            padding: 60px 0;
+            background: var(--white);
+            border-top: 1px solid #EEE;
+        }
+
+        .trust-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 32px;
+            text-align: center;
+        }
+
+        .trust-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .trust-item i {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+
+        .trust-item h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Sticky Mobile CTA --- */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 16px 24px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-cta {
+                display: flex;
+            }
+            .hero { padding-top: 100px; }
+            .pricing-card.popular { transform: none; }
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 60px 0;
+            background: #1A1A1A;
+            color: #888;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-size: 20px;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+        }
+
+        /* Scarcity Indicator */
+        .low-stock {
+            color: #FF4D4D;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* --- Carousel Styles --- */
+        .video-carousel {
+            position: relative;
+            max-width: 900px;
+            margin: 40px auto 0;
+            overflow: hidden;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .carousel-slide {
+            min-width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .carousel-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .carousel-dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .video-overlay:hover {
+            background: rgba(0,0,0,0.1);
+        }
+        .video-overlay i {
+            color: white;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            color: var(--text-dark);
+        }
+        .carousel-btn:hover {
+            background: var(--white);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+        .carousel-btn.prev { left: 20px; }
+        .carousel-btn.next { right: 20px; }
+
+        @media (max-width: 768px) {
+            .video-carousel { max-width: 100%; border-radius: 16px; }
+            .carousel-slide { aspect-ratio: 9/16; }
+            .carousel-btn { width: 36px; height: 36px; }
+            .carousel-btn.prev { left: 10px; }
+            .carousel-btn.next { right: 10px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Aura</a>
+            <a href="#pricing" class="btn-header">Get Yours Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="reveal">Stop Fighting Your Hair Brush Every Morning</h1>
+            <p class="reveal">Remove trapped hair in 1 click — no pulling, no mess, no stress. Experience the future of hair care.</p>
+            <a href="#pricing" class="cta-primary reveal">Get Yours Now</a>
+            
+            <div class="hero-image reveal">
+                <!-- User Video: Hero Demo -->
+                <video src="product-hero-vid.mp4" autoplay loop muted playsinline style="width: 100%; border-radius: 24px; box-shadow: var(--shadow-md);"></video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section-problem">
+        <div class="container">
+            <h2 class="reveal">Your Hair Brush Is Disgusting... Let’s Be Honest.</h2>
+            <div class="problem-grid">
+                <div class="problem-card reveal">
+                    <i data-lucide="skull"></i>
+                    <h3>Bacteria Trap</h3>
+                    <p>Old hair, skin cells, and product buildup create a breeding ground for bacteria that goes back onto your clean hair.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <i data-lucide="clock"></i>
+                    <h3>Time Wasted</h3>
+                    <p>Picking out individual hairs with your fingers or a comb is tedious and frankly, frustrating.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <i data-lucide="alert-triangle"></i>
+                    <h3>Hair Damage</h3>
+                    <p>Trapped hair creates resistance, leading to more breakage and split ends during your morning routine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section-solution">
+        <div class="container">
+            <div class="solution-content">
+                <div class="solution-image reveal">
+                    <!-- User Image 1: Exploded view with labels -->
+                    <img src="product-1.png" alt="Aura Brush One-Click Mechanism Technology">
+                </div>
+                <div class="solution-text reveal">
+                    <h2>What If Your Brush Cleaned Itself?</h2>
+                    <p>The Aura Brush features a revolutionary push-plate mechanism. With a single click, the bristles retract, leaving all trapped hair on the surface for effortless removal.</p>
+                    <div class="check-item"><i data-lucide="check-circle"></i> 1-Second Cleaning</div>
+                    <div class="check-item"><i data-lucide="check-circle"></i> Hygienic Scalp Protection</div>
+                    <div class="check-item"><i data-lucide="check-circle"></i> Air-Cushion Massage Base</div>
+                    <div class="check-item"><i data-lucide="check-circle"></i> Premium Ergonomic Design</div>
+                </div>
+            </div>
+            <div class="solution-details reveal" style="margin-top: 60px; text-align: center;">
+                <p style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin-bottom: 20px;">Designed for Perfection</p>
+                <div style="max-width: 800px; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid #EEE;">
+                    <img src="product-2.png" alt="Aura Brush Prototype and Design Concept">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Grid -->
+    <section class="section-benefits">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-card reveal">
+                    <div class="icon-wrapper"><i data-lucide="sparkles"></i></div>
+                    <h3>Effortless Cleaning</h3>
+                    <p>Push, swipe, done. No more tedious picking or washing required.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="icon-wrapper"><i data-lucide="heart"></i></div>
+                    <h3>Scalp Massage</h3>
+                    <p>Soft-tip bristles and air cushion stimulate blood flow for healthier growth.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="icon-wrapper"><i data-lucide="zap"></i></div>
+                    <h3>Anti-Static Tech</h3>
+                    <p>Specially coated bristles eliminate frizz and flyaways instantly.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="icon-wrapper"><i data-lucide="users"></i></div>
+                    <h3>All Hair Types</h3>
+                    <p>From thick curls to fine waves, Aura glides through without pulling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="section-reviews">
+        <div class="container">
+            <div class="reviews-header reveal">
+                <div class="stars">
+                    <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                </div>
+                <h2>10,000+ Happy Customers</h2>
+                <p>Join the revolution in hair hygiene.</p>
+            </div>
+            <div class="review-grid">
+                <div class="review-card reveal">
+                    <div class="stars"><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i></div>
+                    <p>"I saw this on TikTok and had to try it. It's actually life-changing. I used to hate cleaning my brush, now it's my favorite part."</p>
+                    <div class="review-user">
+                        <div class="user-img" style="background: #FADADD"></div>
+                        <div>
+                            <p class="user-name">Sarah M.</p>
+                            <span class="verified"><i data-lucide="shield-check" style="width:12px"></i> Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="stars"><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i></div>
+                    <p>"The massage feel on the scalp is incredible. It feels like a spa treatment every morning. Worth every penny."</p>
+                    <div class="review-user">
+                        <div class="user-img" style="background: #E8C3BA"></div>
+                        <div>
+                            <p class="user-name">Jessica L.</p>
+                            <span class="verified"><i data-lucide="shield-check" style="width:12px"></i> Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="stars"><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i><i data-lucide="star" style="width:14px"></i></div>
+                    <p>"Finally a brush that doesn't look like a science experiment after 2 weeks. The design is so sleek and premium."</p>
+                    <div class="review-user">
+                        <div class="user-img" style="background: #EEE"></div>
+                        <div>
+                            <p class="user-name">Emily R.</p>
+                            <span class="verified"><i data-lucide="shield-check" style="width:12px"></i> Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Demo Section -->
+    <section class="section-video">
+        <div class="container">
+            <h2 class="reveal">See It In Action</h2>
+            <div class="video-carousel reveal">
+                <button class="carousel-btn prev" id="prevBtn"><i data-lucide="chevron-left"></i></button>
+                <button class="carousel-btn next" id="nextBtn"><i data-lucide="chevron-right"></i></button>
+                <div class="carousel-track">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <video loop muted playsinline>
+                            <source src="product-vid1.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-overlay"><i data-lucide="play" fill="white" size="48"></i></div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <video loop muted playsinline>
+                            <source src="product-vid2.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-overlay"><i data-lucide="play" fill="white" size="48"></i></div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <video loop muted playsinline>
+                            <source src="product-vid3.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-overlay"><i data-lucide="play" fill="white" size="48"></i></div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <video loop muted playsinline>
+                            <source src="product-vid4.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-overlay"><i data-lucide="play" fill="white" size="48"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav reveal">
+                <button class="carousel-dot active"></button>
+                <button class="carousel-dot"></button>
+                <button class="carousel-dot"></button>
+                <button class="carousel-dot"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variety Section -->
+    <section class="section-variety" style="padding: 100px 0; background: var(--white); text-align: center;">
+        <div class="container">
+            <h2 class="reveal">Find Your Perfect Shade</h2>
+            <p class="reveal" style="color: var(--text-light); margin-bottom: 40px;">Elegant designs to match your aesthetic.</p>
+            <div class="variety-image reveal" style="max-width: 800px; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-md);">
+                <img src="product-3.png" alt="Aura Brush Color Varieties">
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section-comparison">
+        <div class="container">
+            <h2 style="text-align: center" class="reveal">The Aura Difference</h2>
+            <table class="comparison-table reveal">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Regular Brush</th>
+                        <th class="highlight">Aura Brush</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cleaning Time</td>
+                        <td>5-10 Minutes</td>
+                        <td class="highlight">1 Second</td>
+                    </tr>
+                    <tr>
+                        <td>Hygiene Level</td>
+                        <td>Low (Bacteria Trap)</td>
+                        <td class="highlight">100% Clean</td>
+                    </tr>
+                    <tr>
+                        <td>Scalp Comfort</td>
+                        <td>Hard / Static</td>
+                        <td class="highlight">Air-Cushion Massage</td>
+                    </tr>
+                    <tr>
+                        <td>Durability</td>
+                        <td>Standard Plastic</td>
+                        <td class="highlight">Premium ABS + TPU</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section-pricing" id="pricing">
+        <div class="container">
+            <span class="urgency-badge">FLASH SALE: 50% OFF ENDS SOON</span>
+            <h2 class="reveal">Upgrade Your Hair Routine Today</h2>
+            <p class="reveal">Select your bundle and save more.</p>
+            
+            <div class="pricing-grid">
+                <!-- Single -->
+                <div class="pricing-card reveal">
+                    <h3>Starter Kit</h3>
+                    <p>1x Aura Brush</p>
+                    <div class="price-original">$29.99</div>
+                    <div class="price-sale">$14.99</div>
+                    <ul>
+                        <li><i data-lucide="check" class="check-v"></i> 1x Aura Self-Cleaning Brush</li>
+                        <li><i data-lucide="check" class="check-v"></i> 30-Day Guarantee</li>
+                    </ul>
+                    <a href="https://supphello.myshopify.com/products/self-cleaning-hair-brush-for-women-one-key-cleaning-hair-loss-airbag-massage-scalp-comb-anti-static-hairbrush?variant=43333707595894" class="cta-primary" style="width: 100%;">Buy Now</a>
+                    <p class="low-stock">Only 12 left in stock!</p>
+                </div>
+
+                <!-- Duo -->
+                <div class="pricing-card popular reveal">
+                    <div class="popular-badge">BEST VALUE</div>
+                    <h3>The Glow Duo</h3>
+                    <p>2x Aura Brushes</p>
+                    <div class="price-original">$59.98</div>
+                    <div class="price-sale">$24.99</div>
+                    <ul>
+                        <li><i data-lucide="check" class="check-v"></i> 2x Aura Self-Cleaning Brushes</li>
+                        <li><i data-lucide="check" class="check-v"></i> <strong>Save $35.00</strong></li>
+                        <li><i data-lucide="check" class="check-v"></i> Free Shipping</li>
+                    </ul>
+                    <a href="https://supphello.myshopify.com/checkouts/cn/hWNBMu6NyX1jSuhJQiWV4wU6/en-us?_r=AQABHF8dxwnXzjni9PL0Dw4800rkis42IlJq5cuaq2StC0U&preview_theme_id=143927148662&skip_shop_pay=true" class="cta-primary" style="width: 100%;">Buy Now</a>
+                    <p class="low-stock">Selling fast! 8 people viewing</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section-trust">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item reveal">
+                    <i data-lucide="truck"></i>
+                    <h4>Fast Shipping</h4>
+                    <p>Ships in 24-48 hours</p>
+                </div>
+                <div class="trust-item reveal">
+                    <i data-lucide="shield"></i>
+                    <h4>Secure Checkout</h4>
+                    <p>SSL Encrypted Payment</p>
+                </div>
+                <div class="trust-item reveal">
+                    <i data-lucide="refresh-ccw"></i>
+                    <h4>30-Day Returns</h4>
+                    <p>Love it or money back</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="hero" style="padding: 100px 0; background: var(--white);">
+        <div class="container">
+            <h2 class="reveal">Ready to Transform Your Morning?</h2>
+            <p class="reveal">Join 10,000+ women who have upgraded to a cleaner, healthier hair routine.</p>
+            <a href="#pricing" class="cta-primary reveal">Get Yours Before It Sells Out</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <span class="footer-logo">AURA BEAUTY</span>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p>&copy; 2026 Aura Beauty. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="sticky-cta">
+        <div>
+            <div style="font-weight: 700; font-size: 18px;">$14.99</div>
+            <div style="font-size: 12px; color: var(--text-light);">Free Shipping Today</div>
+        </div>
+        <a href="#pricing" class="cta-primary" style="padding: 12px 24px; font-size: 16px;">Buy Now</a>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Reveal animations on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const triggerBottom = window.innerHeight * 0.85;
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < triggerBottom) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scarcity randomization for realism
+        const stocks = document.querySelectorAll('.low-stock');
+        stocks.forEach(stock => {
+            const random = Math.floor(Math.random() * 10) + 3;
+            if (stock.innerText.includes('Only')) {
+                stock.innerText = `Only ${random} left in stock!`;
+            }
+        });
+
+        // Carousel Logic
+        const track = document.querySelector('.carousel-track');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const slides = document.querySelectorAll('.carousel-slide');
+        let currentIndex = 0;
+
+        const updateCarousel = (index) => {
+            track.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+            
+            // Pause all videos and hide their overlays when switching
+            slides.forEach((slide, i) => {
+                const video = slide.querySelector('video');
+                const overlay = slide.querySelector('.video-overlay');
+                if (i !== index) {
+                    video.pause();
+                    overlay.style.display = 'flex';
+                }
+            });
+        };
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateCarousel(currentIndex);
+            });
+        });
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel(currentIndex);
+        });
+
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel(currentIndex);
+        });
+
+        // Video Play Logic
+        slides.forEach((slide) => {
+            const video = slide.querySelector('video');
+            const overlay = slide.querySelector('.video-overlay');
+            
+            slide.addEventListener('click', () => {
+                if (video.paused) {
+                    video.play();
+                    overlay.style.display = 'none';
+                } else {
+                    video.pause();
+                    overlay.style.display = 'flex';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
